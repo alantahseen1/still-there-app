@@ -2,8 +2,12 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { checkIn, db, getPlan } from '../db';
 import { formatDate, formatTime, ku } from '../ku';
+import { findService } from '../services';
 import { getStatus, type Status } from '../status';
 import { Card, useToast } from '../ui';
+
+/** The accounts shown on the main screen, in this order. */
+const SHOWN = ['reddit', 'x', 'facebook', 'instagram'];
 
 /** The current time, refreshed each minute and whenever the app is opened again. */
 function useNow() {
@@ -33,7 +37,7 @@ function words(status: Status): { title: string; hint: string } {
 export function Home() {
   const now = useNow();
   const toast = useToast();
-  const data = useLiveQuery(async () => ({ plan: await getPlan(), recent: await db.checkIns.orderBy('at').reverse().limit(5).toArray() }));
+  const data = useLiveQuery(async () => ({ plan: await getPlan(), accounts: await db.accounts.orderBy('createdAt').toArray(), recent: await db.checkIns.orderBy('at').reverse().limit(5).toArray() }));
   if (!data) return null;
 
   const last = data.recent[0]?.at;
@@ -64,6 +68,21 @@ export function Home() {
         </div>
       </div>
       <p className="mb-4 rounded-2xl border border-line px-4 py-3 text-[0.95rem] text-soft">{ku.home.localOnly}</p>
+      <Card title={ku.home.deleteList}>
+        <ul className="mt-1 divide-y divide-line">
+          {SHOWN.map((id) => {
+            const usernames = data.accounts.filter((account) => account.service === id).map((account) => account.username);
+            return (
+              <li key={id}>
+                <a href="#accounts" className="flex min-h-12 items-center justify-between gap-4 py-2">
+                  <bdi className="shrink-0 font-semibold">{findService(id).name}</bdi>
+                  <bdi className="min-w-0 break-words text-soft">{usernames.join(', ') || ku.home.notAdded}</bdi>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </Card>
       {data.recent.length > 0 && (
         <Card title={ku.home.history}>
           <ul className="mt-1 divide-y divide-line">
