@@ -43,7 +43,6 @@ export const ku = {
     silent: (n: number) => `${digits(n)} ڕۆژە هەواڵت نییە`,
     silentHint: 'ئەمە ئەو کاتەیە کە بە پێی پلانەکەت دەبێت هاوڕێکەت ئاگادار بکرێتەوە.',
     deleteList: 'ئەو ئەکاونتانەی دیلیت دەبن پاش ٧ رۆژ لە مردنت',
-    notAdded: 'زیاد نەکراوە',
     history: 'مێژوو',
   },
   accounts: {

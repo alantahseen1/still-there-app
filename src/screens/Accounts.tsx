@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useState, type FormEvent } from 'react';
 import { db, type Account } from '../db';
 import { digits, ku } from '../ku';
+import { Logo } from '../Logo';
 import { findService, services } from '../services';
 import { boxStyle, Button, Card, Confirm, Field, Sheet, useToast } from '../ui';
 
@@ -77,8 +78,13 @@ export function Accounts() {
         const service = findService(account.service);
         return (
           <Card key={account.id}>
-            <h2 className="text-lg font-bold"><bdi>{service.name}</bdi></h2>
-            <p className="break-words text-soft"><bdi>{account.username}</bdi></p>
+            <div className="flex items-center gap-3">
+              <Logo service={account.service} />
+              <div className="min-w-0">
+                <h2 className="text-lg leading-snug font-bold"><bdi>{service.name}</bdi></h2>
+                <p className="break-words text-soft"><bdi>{account.username}</bdi></p>
+              </div>
+            </div>
             {account.note && <p className="mt-1 break-words">{account.note}</p>}
             <details className="mt-2 border-t border-line pt-1">
               <summary className="min-h-11 cursor-pointer py-2 font-semibold text-act">{ku.accounts.steps}</summary>

@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { checkIn, db, getPlan } from '../db';
 import { formatDate, formatTime, ku } from '../ku';
+import { Logo } from '../Logo';
 import { findService } from '../services';
 import { getStatus, type Status } from '../status';
 import { Card, useToast } from '../ui';
@@ -74,8 +75,11 @@ export function Home() {
             return (
               <li key={id}>
                 <a href="#accounts" className="flex min-h-12 items-center justify-between gap-4 py-2">
-                  <bdi className="shrink-0 font-semibold">{findService(id).name}</bdi>
-                  <bdi className="min-w-0 break-words text-soft">{usernames.join(', ') || ku.home.notAdded}</bdi>
+                  <span className="flex shrink-0 items-center gap-3">
+                    <Logo service={id} />
+                    <bdi className="font-semibold">{findService(id).name}</bdi>
+                  </span>
+                  <bdi className="min-w-0 break-words text-soft">{usernames.join(', ')}</bdi>
                 </a>
               </li>
             );
