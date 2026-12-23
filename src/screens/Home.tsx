@@ -67,7 +67,6 @@ export function Home() {
           <p className="mt-1 text-soft">{hint}</p>
         </div>
       </div>
-      <p className="mb-4 rounded-2xl border border-line px-4 py-3 text-[0.95rem] text-soft">{ku.home.localOnly}</p>
       <Card title={ku.home.deleteList}>
         <ul className="mt-1 divide-y divide-line">
           {SHOWN.map((id) => {
