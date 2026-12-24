@@ -13,7 +13,7 @@ export default defineConfig({
       // The person decides when to switch to a new version.
       registerType: 'prompt',
       includeAssets: ['apple-touch-icon.png'],
-      workbox: { globPatterns: ['**/*.{js,css,html,png,svg,woff2}'] },
+      workbox: { globPatterns: ['**/*.{js,css,html,png,jpg,svg,woff2}'] },
       manifest: {
         name: 'هێشتا لێرەم',
         short_name: 'هێشتا لێرەم',
