@@ -1,6 +1,16 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/noto-kufi-arabic';
 
+/* Only a bold cut exists, so it serves every weight. Noto Kufi fills in letters it lacks. */
+@font-face {
+  font-family: 'K24 Kurdish';
+  src: url('./fonts/K24KurdishBold.ttf') format('truetype');
+  font-weight: 100 900;
+  /* Its letters are drawn small. */
+  size-adjust: 120%;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light dark;
   --page: light-dark(#eef2f0, #0e1d21);
@@ -18,7 +28,7 @@
 :root[data-theme='dark'] { color-scheme: dark; }
 
 @theme inline {
-  --font-sans: 'Noto Kufi Arabic Variable', system-ui, sans-serif;
+  --font-sans: 'K24 Kurdish', 'Noto Kufi Arabic Variable', system-ui, sans-serif;
   /* This font is wide, so card titles are slightly smaller to stay on one line. */
   --text-lg: 1rem;
   --text-lg--line-height: 1.75;
