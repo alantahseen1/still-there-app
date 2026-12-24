@@ -4,6 +4,7 @@ import { checkIn, db, getPlan } from '../db';
 import { formatDate, formatTime, ku } from '../ku';
 import { Logo } from '../Logo';
 import { findService } from '../services';
+import { Song } from '../Song';
 import { getStatus, type Status } from '../status';
 import { Card, useToast } from '../ui';
 
@@ -25,11 +26,11 @@ function useNow() {
   return now;
 }
 
-/** Nothing is shown before the first check-in. */
+/** Only a day that needs action gets words. Before the first check-in and while days are left, nothing is shown. */
 function words(status: Status): { title: string; hint: string } | null {
   switch (status.kind) {
-    case 'never': return null;
-    case 'ok': return { title: ku.home.ok(status.daysLeft), hint: ku.home.okHint };
+    case 'never':
+    case 'ok': return null;
     case 'today': return { title: ku.home.today, hint: ku.home.todayHint };
     case 'late': return { title: ku.home.late(status.daysLate), hint: ku.home.lateHint };
     case 'silent': return { title: ku.home.silent(status.daysSilent), hint: ku.home.silentHint };
@@ -60,8 +61,9 @@ export function Home() {
 
   return (
     <>
-      <div className="flex flex-col items-center pt-2 pb-4 text-center">
-        <button type="button" onClick={press} className="lamp size-[clamp(8.5rem,23dvh,12rem)] rounded-full text-2xl font-extrabold text-lamp-ink" style={{ '--glow': glow } as CSSProperties}>
+      <Song />
+      <div className="flex flex-col items-center pt-4 pb-[clamp(1.75rem,22dvh-6.4rem,5.5rem)] text-center">
+        <button type="button" onClick={press} className="lamp size-[clamp(7.75rem,20.5dvh,12rem)] rounded-full text-[clamp(1.25rem,3.4dvh,1.75rem)] font-extrabold text-lamp-ink" style={{ '--glow': glow } as CSSProperties}>
           {ku.home.button}
         </button>
         <div aria-live="polite">
@@ -90,15 +92,6 @@ export function Home() {
             );
           })}
         </ul>
-      </Card>
-      <Card title={ku.home.song}>
-        {/* Design only: the button is off until there is a song to play. */}
-        <div className="mt-2 flex items-center gap-4">
-          <button type="button" disabled aria-label={ku.home.songPlay} className="grid size-12 shrink-0 place-items-center rounded-full bg-lamp text-lamp-ink">
-            <svg viewBox="0 0 24 24" className="size-6" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-          </button>
-          <div className="h-1.5 grow rounded-full bg-line" aria-hidden="true" />
-        </div>
       </Card>
       {data.recent.length > 0 && (
         <Card title={ku.home.history}>
