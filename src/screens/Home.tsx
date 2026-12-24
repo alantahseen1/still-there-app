@@ -60,15 +60,15 @@ export function Home() {
 
   return (
     <>
-      <div className="flex flex-col items-center pt-10 pb-8 text-center">
-        <button type="button" onClick={press} className="lamp size-56 rounded-full text-3xl font-extrabold text-lamp-ink" style={{ '--glow': glow } as CSSProperties}>
+      <div className="flex flex-col items-center pt-2 pb-4 text-center">
+        <button type="button" onClick={press} className="lamp size-[clamp(8.5rem,23dvh,12rem)] rounded-full text-2xl font-extrabold text-lamp-ink" style={{ '--glow': glow } as CSSProperties}>
           {ku.home.button}
         </button>
         <div aria-live="polite">
           {text && (
-            <div className="mt-12">
+            <div className="mt-6">
               <h1 className={`text-2xl font-extrabold ${status.kind === 'late' || status.kind === 'silent' ? 'text-bad' : ''}`}>{text.title}</h1>
-              <p className="mt-1 text-soft">{text.hint}</p>
+              <p className="text-soft">{text.hint}</p>
             </div>
           )}
         </div>
@@ -79,7 +79,7 @@ export function Home() {
             const usernames = data.accounts.filter((account) => account.service === id).map((account) => account.username);
             return (
               <li key={id}>
-                <a href="#accounts" className="flex min-h-12 items-center justify-between gap-4 py-2">
+                <a href="#accounts" className="flex min-h-11 items-center justify-between gap-4 py-1">
                   <span className="flex shrink-0 items-center gap-3">
                     <Logo service={id} />
                     <bdi className="font-semibold">{findService(id).name}</bdi>
@@ -90,6 +90,15 @@ export function Home() {
             );
           })}
         </ul>
+      </Card>
+      <Card title={ku.home.song}>
+        {/* Design only: the button is off until there is a song to play. */}
+        <div className="mt-2 flex items-center gap-4">
+          <button type="button" disabled aria-label={ku.home.songPlay} className="grid size-12 shrink-0 place-items-center rounded-full bg-lamp text-lamp-ink">
+            <svg viewBox="0 0 24 24" className="size-6" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+          </button>
+          <div className="h-1.5 grow rounded-full bg-line" aria-hidden="true" />
+        </div>
       </Card>
       {data.recent.length > 0 && (
         <Card title={ku.home.history}>

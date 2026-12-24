@@ -74,8 +74,8 @@
 .lamp {
   background: radial-gradient(circle at 50% 38%, #ffe3a8, var(--lamp) 62%);
   box-shadow:
-    0 0 0 0.9rem color-mix(in srgb, var(--lamp) calc(var(--glow) * 24%), transparent),
-    0 0 calc(var(--glow) * 5rem) calc(var(--glow) * 1.2rem) color-mix(in srgb, var(--lamp) calc(var(--glow) * 60%), transparent);
+    0 0 0 0.6rem color-mix(in srgb, var(--lamp) calc(var(--glow) * 24%), transparent),
+    0 0 calc(var(--glow) * 3.5rem) calc(var(--glow) * 0.8rem) color-mix(in srgb, var(--lamp) calc(var(--glow) * 60%), transparent);
   transition: box-shadow 0.9s ease, transform 0.12s ease;
 }
 .lamp:active { transform: scale(0.96); }
