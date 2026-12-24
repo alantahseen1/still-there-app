@@ -75,7 +75,7 @@ export function Home() {
           )}
         </div>
       </div>
-      <Card title={ku.home.deleteList} fit>
+      <Card title={ku.home.deleteList} fit light>
         <ul className="mt-1 -mb-2 divide-y divide-line">
           {SHOWN.map((id) => {
             const usernames = data.accounts.filter((account) => account.service === id).map((account) => account.username);

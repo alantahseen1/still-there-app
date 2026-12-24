@@ -93,9 +93,9 @@
 }
 .lamp:active { transform: scale(0.96); }
 
-/* The song: a yellow light that travels around the border. */
+/* A yellow light that travels around the border. */
 @property --turn { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-.song {
+.travelling-light {
   --dim: color-mix(in srgb, var(--lamp) 22%, var(--card));
   border: 2px solid transparent;
   background:
@@ -107,7 +107,7 @@
 @keyframes travel { to { --turn: 360deg; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .song { animation: none; border-color: var(--lamp); }
+  .travelling-light { animation: none; border-color: var(--lamp); }
   .sheet[open] { animation: none; }
   .lamp { transition: none; }
 }
