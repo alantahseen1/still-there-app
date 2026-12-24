@@ -13,8 +13,7 @@ export function Song() {
           <svg viewBox="0 0 24 24" className="size-6" fill="currentColor" aria-hidden="true"><path d={playing ? 'M7 7h10v10H7z' : 'M8 5v14l11-7z'} /></svg>
         </button>
         <div className="min-w-0 leading-normal">
-          <h2 className="text-lg font-bold">{ku.song.title}</h2>
-          <p className="text-[0.95rem] text-soft">{ku.song.name}</p>
+          <h2 className="text-lg font-bold">{ku.song.name}</h2>
         </div>
         <img src="./song.jpg" alt="" className="ms-auto size-[3.2rem] shrink-0 rounded-xl" />
       </div>
