@@ -63,7 +63,7 @@ export function Home() {
     <>
       <Song />
       <div className="flex flex-col items-center pt-4 pb-[clamp(3rem,19dvh-4.05rem,7rem)] text-center">
-        <button type="button" onClick={press} className="lamp size-[clamp(7.75rem,20.5dvh,12rem)] rounded-full text-[clamp(1.25rem,3.4dvh,1.75rem)] font-extrabold text-lamp-ink" style={{ '--glow': glow } as CSSProperties}>
+        <button type="button" onClick={press} className="lamp size-[clamp(7.75rem,20.5dvh,12rem)] rounded-full text-[clamp(1rem,2.55dvh,1.5rem)] whitespace-nowrap font-extrabold text-lamp-ink" style={{ '--glow': glow } as CSSProperties}>
           {ku.home.button}
         </button>
         <div aria-live="polite">
@@ -75,7 +75,7 @@ export function Home() {
           )}
         </div>
       </div>
-      <Card title={ku.home.deleteList}>
+      <Card title={ku.home.deleteList} fit>
         <ul className="mt-1 -mb-2 divide-y divide-line">
           {SHOWN.map((id) => {
             const usernames = data.accounts.filter((account) => account.service === id).map((account) => account.username);

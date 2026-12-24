@@ -14,10 +14,11 @@ export function Button({ look = 'main', className = '', ...rest }: ButtonHTMLAtt
   return <button type="button" className={`min-h-12 w-full rounded-2xl px-4 py-2 font-semibold active:opacity-70 disabled:opacity-50 ${looks[look]} ${className}`} {...rest} />;
 }
 
-export function Card({ title, hint, children }: { title?: string; hint?: string; children: ReactNode }) {
+/** `fit` shrinks a long title on narrow phones so it stays on one line. */
+export function Card({ title, hint, fit, children }: { title?: string; hint?: string; fit?: boolean; children: ReactNode }) {
   return (
     <section className="mb-4 rounded-3xl bg-card p-5">
-      {title && <h2 className="text-lg font-bold">{title}</h2>}
+      {title && <h2 className={`font-bold ${fit ? 'text-[min(1rem,3.35vw)] leading-7' : 'text-lg'}`}>{title}</h2>}
       {hint && <p className="mb-3 text-[0.95rem] text-soft">{hint}</p>}
       {children}
     </section>

@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/vazirmatn';
+@import '@fontsource-variable/noto-kufi-arabic';
 
 :root {
   color-scheme: light dark;
@@ -18,7 +18,10 @@
 :root[data-theme='dark'] { color-scheme: dark; }
 
 @theme inline {
-  --font-sans: 'Vazirmatn Variable', system-ui, sans-serif;
+  --font-sans: 'Noto Kufi Arabic Variable', system-ui, sans-serif;
+  /* This font is wide, so card titles are slightly smaller to stay on one line. */
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.75;
   --color-page: var(--page);
   --color-card: var(--card);
   --color-line: var(--line);
