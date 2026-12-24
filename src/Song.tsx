@@ -7,7 +7,7 @@ const VIDEO = 'UNTFFE_7urc';
 export function Song() {
   const [playing, setPlaying] = useState(false);
   return (
-    <section className="mb-4 rounded-3xl bg-card px-5 py-2">
+    <section className="song -mt-2 mb-4 rounded-3xl px-5 py-1.5">
       <div className="flex items-center gap-4">
         <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? ku.song.stop : ku.song.play} className="grid size-11 shrink-0 place-items-center rounded-full bg-lamp text-lamp-ink active:opacity-70">
           <svg viewBox="0 0 24 24" className="size-6" fill="currentColor" aria-hidden="true"><path d={playing ? 'M7 7h10v10H7z' : 'M8 5v14l11-7z'} /></svg>

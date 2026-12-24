@@ -80,7 +80,21 @@
 }
 .lamp:active { transform: scale(0.96); }
 
+/* The song: a yellow light that travels around the border. */
+@property --turn { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.song {
+  --dim: color-mix(in srgb, var(--lamp) 22%, var(--card));
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    conic-gradient(from var(--turn), var(--dim) 0 55%, var(--lamp) 80%, #ffe3a8 88%, var(--dim) 96%) border-box;
+  box-shadow: 0 0 1.1rem color-mix(in srgb, var(--lamp) 28%, transparent);
+  animation: travel 5s linear infinite;
+}
+@keyframes travel { to { --turn: 360deg; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .song { animation: none; border-color: var(--lamp); }
   .sheet[open] { animation: none; }
   .lamp { transition: none; }
 }
